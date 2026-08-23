@@ -43,7 +43,7 @@ const products = [
     price: 1800, 
     mrp: 2800, 
     discount: "35% OFF",
-    image: "/products/Street-Glass-Lens.jpg",
+    image: "/products/Street-Glass-lens.jpg",
     options: { label: "Wattage", items: ["100W", "150W"] },
     styles: { label: "Color", items: ["Cool"] }
   }

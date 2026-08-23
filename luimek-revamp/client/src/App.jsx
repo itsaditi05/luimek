@@ -2,7 +2,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-
+import FloatingContact from './components/FloatingContact';
 // Pages
 import Home from './pages/Home';
 import ProductDetails from './pages/ProductDetails';
@@ -13,12 +13,14 @@ import Login from './pages/Login';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
 import PlaceOrder from './pages/PlaceOrder'
-
+import Orders from './pages/Orders';
+import AdminPanel from './pages/AdminPanel';
 function App() {
   return (
     <div className="min-h-screen bg-white relative">
       <Navbar />
       
+    <FloatingContact />
     
 
       <Routes>
@@ -31,6 +33,8 @@ function App() {
 <Route path="/cart" element={<Cart />} />
 <Route path="/wishlist" element={<Wishlist />} />
 <Route path="/place-order" element={<PlaceOrder />} />
+<Route path="/orders" element={<Orders />} />
+<Route path="/admin" element={<AdminPanel />} />
       </Routes>
       <Footer />
     </div>

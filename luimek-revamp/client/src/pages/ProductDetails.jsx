@@ -1,18 +1,15 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
-import { Star, Truck, ShieldCheck, Zap, ChevronDown, ChevronUp, Heart } from 'lucide-react'; // ✅ Heart added
+// ✅ ArrowLeft import kiya
+import { Star, Truck, ShieldCheck, Zap, ChevronDown, ChevronUp, Heart, ArrowLeft } from 'lucide-react';
 
-// ✅ IMPORT DATA FROM ASSETS (Using central data file)
 import { allProducts } from '../assets/assets';
 
 const ProductDetails = () => {
   const { id } = useParams();
-  
-  // ✅ Get Wishlist functions from Context
   const { addToCart, addToWishlist, removeFromWishlist, wishlistItems } = useContext(ShopContext);
-  
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // Navigation hook
   
   const [activeImg, setActiveImg] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
@@ -20,10 +17,8 @@ const ProductDetails = () => {
   const productId = Number(id);
   const product = allProducts.find((p) => p.id === productId);
 
-  // ✅ Check if product is already in wishlist
   const isInWishlist = wishlistItems[productId];
 
-  // ✅ Toggle Wishlist Function
   const handleWishlistToggle = () => {
     if (isInWishlist) {
       removeFromWishlist(product.id);
@@ -54,7 +49,18 @@ const ProductDetails = () => {
   const fullDescription = product.description || `Experience premium lighting with our ${product.name}. Designed for ${product.category} usage, providing high durability and energy efficiency. Perfect for modern spaces to enhance visibility and aesthetics.`;
 
   return (
-    <div className="bg-white min-h-screen pb-20 pt-10">
+    <div className="bg-white min-h-screen pb-20 pt-4 md:pt-8">
+      
+      {/* ✅ BACK BUTTON (Mobile & Laptop) */}
+      <div className="max-w-7xl mx-auto px-4 mb-6">
+        <button 
+            onClick={() => navigate(-1)} 
+            className="flex items-center gap-2 text-gray-500 hover:text-black transition font-medium text-sm md:text-base p-2 -ml-2 rounded-lg hover:bg-gray-50"
+        >
+            <ArrowLeft size={20} /> Back
+        </button>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-20">
         
         {/* Left: Images */}
@@ -62,7 +68,7 @@ const ProductDetails = () => {
           <div className="w-full h-[400px] md:h-[500px] bg-white rounded-xl overflow-hidden border border-gray-100 flex items-center justify-center relative">
             <img src={activeImg || product.image} alt={product.name} className="w-full h-full object-contain p-4 hover:scale-110 transition duration-500" />
             
-            {/* Mobile-friendly floating wishlist button (Optional, mostly for mobile) */}
+            {/* Mobile Wishlist Button */}
             <button 
                 onClick={handleWishlistToggle}
                 className="md:hidden absolute top-4 right-4 p-2 bg-white rounded-full shadow-md z-10 border border-gray-100"
@@ -76,7 +82,7 @@ const ProductDetails = () => {
         <div>
            <p className="text-sm text-gray-500 uppercase tracking-wide font-semibold mb-2">{product.category}</p>
            
-           {/* ✅ TITLE ROW WITH HEART BUTTON */}
+           {/* Title Row */}
            <div className="flex justify-between items-start mb-2">
              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">{product.name}</h1>
              
@@ -120,7 +126,7 @@ const ProductDetails = () => {
              </button>
            </div>
 
-           {/* Specifications Table */}
+           {/* Specifications */}
            {product.specs && (
              <div className="mb-8 bg-gray-50 p-4 rounded-lg border border-gray-100">
                <h3 className="font-bold text-sm mb-3 uppercase tracking-wider">Specifications</h3>

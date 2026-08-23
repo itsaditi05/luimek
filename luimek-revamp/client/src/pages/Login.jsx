@@ -1,57 +1,125 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useContext, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ShopContext } from '../context/ShopContext';
 
 const Login = () => {
-  const [state, setState] = useState("Login");
+  const [currentState, setCurrentState] = useState('Login');
+  const { token, setToken } = useContext(ShopContext);
+  const navigate = useNavigate();
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const onSubmitHandler = async (event) => {
+    event.preventDefault();
+
+    // --- 👑 ADMIN LOGIN LOGIC ---
+    if (email === "admin@luimek.com" && password === "admin123") {
+        // Special Admin Token
+        const adminToken = "admin_access_token_secure";
+        setToken(adminToken);
+        localStorage.setItem('token', adminToken);
+        localStorage.setItem('role', 'admin'); // ✅ Role save kiya
+        
+        navigate('/admin'); // ✅ Admin Panel par bhejo
+        return;
+    }
+
+    // --- NORMAL USER LOGIC ---
+    // (Yahan backend API call aayega baad mein)
+    
+    // Normal Token
+    const userToken = "user_logged_in_12345";
+    setToken(userToken);
+    localStorage.setItem('token', userToken);
+    localStorage.setItem('role', 'user'); // ✅ Role User save kiya
+
+    navigate('/'); // ✅ Home page par bhejo
+  }
+
+  // ... (Baaki poora code same rahega) ...
+  // Bas 'return' ke andar form wahi rahega.
+  
+  // (Agar pura code chahiye toh bataiye, par upar wala logic main hai)
+  
+  useEffect(() => {
+    if (token) {
+        // Agar pehle se admin hai toh wahi bhejo
+        if(localStorage.getItem('role') === 'admin') {
+            navigate('/admin');
+        } else {
+            navigate('/');
+        }
+    }
+  }, [token, navigate]);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+      // ... (Aapka purana JSX code waisa hi rahega)
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
+      <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
         
-        {/* Header */}
-        <div className="bg-black p-6 text-center">
-          <h2 className="text-2xl font-bold text-white">LUIMEK<span className="text-yellow-500">.</span></h2>
-          <p className="text-gray-400 text-sm mt-1">{state === "Login" ? "Welcome Back!" : "Join the Innovation"}</p>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">{currentState}</h2>
+          <div className="w-16 h-1 bg-yellow-500 mx-auto rounded-full"></div>
         </div>
 
-        {/* Form */}
-        <div className="p-8">
-          <form className="space-y-5">
-            {state === "Sign Up" && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700">Full Name</label>
-                <input type="text" className="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="John Doe" />
-              </div>
-            )}
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Email Address</label>
-              <input type="email" className="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="you@example.com" />
-            </div>
+        <form onSubmit={onSubmitHandler} className="flex flex-col gap-4" autoComplete="off">
+          
+          {currentState === 'Sign Up' && (
+            <input 
+              type="text" 
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-black transition" 
+              placeholder="Full Name" 
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          )}
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Password</label>
-              <input type="password" className="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="••••••••" />
-            </div>
+          <input 
+            type="email" 
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-black transition" 
+            placeholder="Email Address" 
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="off"
+            name="email_new_field" 
+          />
+          
+          <input 
+            type="password" 
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-black transition" 
+            placeholder="Password" 
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+            name="password_new_field"
+          />
 
-            <button className="w-full bg-yellow-500 text-black font-bold py-3 rounded-lg hover:bg-yellow-400 transition">
-              {state === "Login" ? "Sign In" : "Create Account"}
-            </button>
-          </form>
-
-          {/* Toggle Login/Signup */}
-          <div className="mt-6 text-center text-sm text-gray-600">
-            {state === "Login" ? (
-              <p>New to Luimek? <span onClick={() => setState("Sign Up")} className="text-blue-600 font-semibold cursor-pointer">Create an account</span></p>
+          <div className="w-full flex justify-between text-sm mt-[-8px]">
+            <p className="cursor-pointer text-gray-500 hover:text-black">Forgot Password?</p>
+            {currentState === 'Login' ? (
+              <p onClick={() => setCurrentState('Sign Up')} className="cursor-pointer font-bold text-yellow-600 hover:text-yellow-700 transition">
+                Create Account
+              </p>
             ) : (
-              <p>Already have an account? <span onClick={() => setState("Login")} className="text-blue-600 font-semibold cursor-pointer">Login here</span></p>
+              <p onClick={() => setCurrentState('Login')} className="cursor-pointer font-bold text-yellow-600 hover:text-yellow-700 transition">
+                Login Here
+              </p>
             )}
           </div>
-        </div>
+
+          <button className="bg-black text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition active:scale-95 mt-4">
+            {currentState === 'Login' ? 'Sign In' : 'Create Account'}
+          </button>
+        </form>
 
       </div>
     </div>
   );
-};
+}
 
 export default Login;

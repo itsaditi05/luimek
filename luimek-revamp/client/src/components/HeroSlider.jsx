@@ -13,9 +13,9 @@ const slides = [
   },
   {
     id: 2,
-    image: "https://tse3.mm.bing.net/th/id/OIP._pBT3Fj0Ibq_SbaOliw2NwHaEK?w=2000&h=1125&rs=1&pid=ImgDetMain&o=7&rm=3",
-    title: "Industrial Strength & Style",
-    subtitle: "High-performance lighting for modern workspaces",
+    image: "https://img.freepik.com/premium-photo/city-street-road-traffic-line-crossroad-street-lights-beautiful-city-wallpaper-background_911849-188381.jpg",
+    title: "The Night Guardian",
+    subtitle: "Unmatched brightness for safer streets and clearer paths.",
     color: "text-white"
   },
   {

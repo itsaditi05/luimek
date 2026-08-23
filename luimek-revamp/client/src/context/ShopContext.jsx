@@ -1,22 +1,51 @@
-import React, { createContext, useState } from "react";
-
-// NOTE: Ensure you have your product list imported here or defined to access prices/images
-// For simplicity, we assume we just manage IDs here, and pages map IDs to real data.
-import { allProducts } from "../assets/assets"; // Make sure you have a central data file or pass data
+import React, { createContext, useState, useEffect } from "react";
+import { allProducts } from "../assets/assets";
 
 export const ShopContext = createContext(null);
 
+// Default Cart (Agar pehle se koi data nahi hai)
 const getDefaultCart = () => {
   let cart = {};
-  for (let i = 0; i < 300; i++) { // Assuming max 300 products
+  for (let i = 0; i < 300; i++) { 
     cart[i] = 0;
   }
   return cart;
 };
 
 const ShopContextProvider = (props) => {
-  const [cartItems, setCartItems] = useState(getDefaultCart());
-  const [wishlistItems, setWishlistItems] = useState({}); // New Wishlist State
+  
+  // ✅ CHANGE 1: Cart ko LocalStorage se initialize karein
+  const [cartItems, setCartItems] = useState(() => {
+    const savedCart = localStorage.getItem('cartItems');
+    // Agar saved data hai toh wo use karo, warna default cart lo
+    return savedCart ? JSON.parse(savedCart) : getDefaultCart();
+  });
+
+  const [wishlistItems, setWishlistItems] = useState(() => {
+    const savedWishlist = localStorage.getItem('wishlistItems');
+    return savedWishlist ? JSON.parse(savedWishlist) : {};
+  });
+
+  const [token, setToken] = useState(localStorage.getItem('token') || "");
+
+  // Login Token Save Logic
+  useEffect(() => {
+    if (token) {
+      localStorage.setItem('token', token);
+    } else {
+      localStorage.removeItem('token');
+    }
+  }, [token]);
+
+  // ✅ CHANGE 2: Jab bhi Cart badle, use LocalStorage mein save karo
+  useEffect(() => {
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  // ✅ CHANGE 3: Wishlist ko bhi save karo
+  useEffect(() => {
+    localStorage.setItem('wishlistItems', JSON.stringify(wishlistItems));
+  }, [wishlistItems]);
 
   // --- CART FUNCTIONS ---
   const addToCart = (itemId) => {
@@ -32,9 +61,16 @@ const ShopContextProvider = (props) => {
   };
 
   const getTotalCartAmount = () => {
-    // Note: This requires access to your product price list inside context
-    // We will handle total calculation in Cart Page for simplicity if data isn't global
-    return 0; 
+    let totalAmount = 0;
+    for (const item in cartItems) {
+      if (cartItems[item] > 0) {
+        let itemInfo = allProducts.find((product) => product.id === Number(item));
+        if (itemInfo) {
+            totalAmount += cartItems[item] * itemInfo.price;
+        }
+      }
+    }
+    return totalAmount;
   };
 
   const getTotalCartItems = () => {
@@ -61,14 +97,18 @@ const ShopContextProvider = (props) => {
   };
 
   const contextValue = {
+    allProducts,
     cartItems,
     addToCart,
     removeFromCart,
     updateCartItemCount,
     getTotalCartItems,
+    getTotalCartAmount,
     wishlistItems,
     addToWishlist,
     removeFromWishlist,
+    token,
+    setToken,
   };
 
   return (

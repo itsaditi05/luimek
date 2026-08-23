@@ -1,7 +1,7 @@
 // client/src/pages/Home.jsx
 import React from 'react';
 import HeroSlider from '../components/HeroSlider';
-import ShopByCategories from '../components/ShopByCategories';;
+import ShopByCategory from '../components/ShopByCategory';;
 import PopularProducts from '../components/PopularProducts';
 import ShopTheLook from '../components/ShopTheLook';
 import MoodLighting from '../components/MoodLighting';
@@ -12,7 +12,7 @@ const Home = () => {
   return (
     <>
       <HeroSlider />
-      <ShopByCategories />
+      <ShopByCategory />
       <PopularProducts />
       <ShopTheLook />
       <MoodLighting />
