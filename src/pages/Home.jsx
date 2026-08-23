@@ -1,7 +1,7 @@
 import React from "react";
 // Components
 import HeroSlider from "../components/HeroSlider";
-import ShopByCategory from "../components/ShopByCategory"; 
+import ShopByCategories from "../components/ShopByCategories"; 
 import NewTrends from "../Sections/NewTrends";
 import BestSeller from "../Sections/BestSeller";
 import ExperienceCenters from "../Sections/ExperienceCenter";
@@ -21,7 +21,7 @@ export default function Home() {
       </div>
 
       {/* 2. Categories */}
-      <ShopByCategory />
+      <ShopByCategories />
 
       {/* 3. New Trends */}
       <NewTrends />
